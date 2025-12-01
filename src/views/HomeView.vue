@@ -96,19 +96,26 @@
           </div>
 
           <!-- Right Column - Features -->
-          <div class="space-y-4 animate-fade-in animation-delay-600">
+          <div class="space-y-5 animate-fade-in animation-delay-600">
             <div
-              class="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow border border-gray-100"
+              class="group bg-gradient-to-br from-white to-blue-50/30 rounded-2xl p-7 shadow-[0_8px_30px_rgb(0,0,0,0.12)] hover:shadow-[0_20px_50px_rgba(26,153,254,0.35)] transition-all duration-300 border-2 border-primary/10 hover:border-primary/30 hover:-translate-y-2 relative overflow-hidden"
             >
-              <div class="flex items-start gap-4">
-                <div class="bg-primary/10 p-3 rounded-lg">
-                  <i class="ph-fill ph-clock text-primary text-3xl"></i>
+              <div
+                class="absolute inset-0 bg-gradient-to-br from-primary/0 to-primary/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+              ></div>
+              <div class="flex items-start gap-4 relative z-10">
+                <div
+                  class="bg-gradient-to-br from-primary to-primary-dark p-4 rounded-xl shadow-[0_8px_20px_rgba(26,153,254,0.4)] group-hover:shadow-[0_12px_30px_rgba(26,153,254,0.5)] group-hover:scale-110 transition-all duration-300"
+                >
+                  <i class="ph-fill ph-clock text-white text-3xl"></i>
                 </div>
                 <div>
-                  <h3 class="font-bold text-lg text-secondary mb-2">
+                  <h3
+                    class="font-bold text-xl text-secondary mb-2 group-hover:text-primary transition-colors"
+                  >
                     Quick & Easy
                   </h3>
-                  <p class="text-gray-600">
+                  <p class="text-gray-600 leading-relaxed">
                     Complete your registration in just a few minutes from
                     anywhere
                   </p>
@@ -117,19 +124,24 @@
             </div>
 
             <div
-              class="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow border border-gray-100"
+              class="group bg-gradient-to-br from-white to-green-50/30 rounded-2xl p-7 shadow-[0_8px_30px_rgb(0,0,0,0.12)] hover:shadow-[0_20px_50px_rgba(34,197,94,0.35)] transition-all duration-300 border-2 border-green-200/50 hover:border-green-400/50 hover:-translate-y-2 relative overflow-hidden"
             >
-              <div class="flex items-start gap-4">
-                <div class="bg-green-100 p-3 rounded-lg">
-                  <i
-                    class="ph-fill ph-shield-check text-green-600 text-3xl"
-                  ></i>
+              <div
+                class="absolute inset-0 bg-gradient-to-br from-green-500/0 to-green-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+              ></div>
+              <div class="flex items-start gap-4 relative z-10">
+                <div
+                  class="bg-gradient-to-br from-green-500 to-green-600 p-4 rounded-xl shadow-[0_8px_20px_rgba(34,197,94,0.4)] group-hover:shadow-[0_12px_30px_rgba(34,197,94,0.5)] group-hover:scale-110 transition-all duration-300"
+                >
+                  <i class="ph-fill ph-shield-check text-white text-3xl"></i>
                 </div>
                 <div>
-                  <h3 class="font-bold text-lg text-secondary mb-2">
+                  <h3
+                    class="font-bold text-xl text-secondary mb-2 group-hover:text-green-600 transition-colors"
+                  >
                     Secure Process
                   </h3>
-                  <p class="text-gray-600">
+                  <p class="text-gray-600 leading-relaxed">
                     Your personal information is protected and handled with care
                   </p>
                 </div>
@@ -137,16 +149,21 @@
             </div>
 
             <div
-              class="bg-white rounded-2xl p-6 shadow-lg hover:shadow-xl transition-shadow border border-gray-100"
+              class="group bg-gradient-to-br from-white to-blue-50/30 rounded-2xl p-7 shadow-[0_8px_30px_rgb(0,0,0,0.12)] hover:shadow-[0_20px_50px_rgba(59,130,246,0.35)] transition-all duration-300 border-2 border-blue-200/50 hover:border-blue-400/50 hover:-translate-y-2 relative overflow-hidden"
             >
-              <div class="flex items-start gap-4">
-                <div class="bg-blue-100 p-3 rounded-lg">
-                  <i
-                    class="ph-fill ph-device-mobile text-blue-600 text-3xl"
-                  ></i>
+              <div
+                class="absolute inset-0 bg-gradient-to-br from-blue-500/0 to-blue-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+              ></div>
+              <div class="flex items-start gap-4 relative z-10">
+                <div
+                  class="bg-gradient-to-br from-blue-500 to-blue-600 p-4 rounded-xl shadow-[0_8px_20px_rgba(59,130,246,0.4)] group-hover:shadow-[0_12px_30px_rgba(59,130,246,0.5)] group-hover:scale-110 transition-all duration-300"
+                >
+                  <i class="ph-fill ph-device-mobile text-white text-3xl"></i>
                 </div>
                 <div>
-                  <h3 class="font-bold text-lg text-secondary mb-2">
+                  <h3
+                    class="font-bold text-xl text-secondary mb-2 group-hover:text-blue-600 transition-colors"
+                  >
                     Mobile Friendly
                   </h3>
                   <p class="text-gray-600">
