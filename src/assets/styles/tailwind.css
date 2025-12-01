@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom Tailwind Configuration */
+@layer base {
+  :root {
+    --color-primary: #1a99fe;
+    --color-primary-dark: #007adc;
+    --color-secondary: #013056;
+    --color-secondary-dark: #001225;
+    --color-danger: #d71624;
+    --color-danger-dark: #bd000e;
+    --color-success: #34c759;
+    --color-warning: #ffcc00;
+    --color-light: #eef3fb;
+  }
+
+  body {
+    @apply font-sans antialiased;
+  }
+}
+
+@layer components {
+  .container {
+    @apply mx-auto px-4 md:px-8 lg:px-16 xl:px-40;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center font-semibold rounded-full transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-offset-2;
+  }
+
+  .form-input {
+    @apply w-full px-4 py-2 border rounded-lg transition-all duration-200 focus:outline-none focus:ring-2 border-gray-300 focus:ring-primary focus:border-primary;
+  }
+
+  .form-label {
+    @apply block text-gray-700 font-medium mb-2;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
