@@ -270,9 +270,7 @@
       </div>
 
       <!-- Agreement Checkbox & Submit -->
-      <div
-        class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-4"
-      >
+      <div class="flex flex-row items-center justify-between gap-4 pt-4">
         <BaseCheckbox
           v-model="formData.agreeToTerms"
           label="I Agree"
