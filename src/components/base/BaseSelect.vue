@@ -18,6 +18,10 @@
         :value="modelValue"
         :disabled="disabled"
         :required="required"
+        :aria-invalid="!!error"
+        :aria-describedby="
+          error ? `${selectId}-error` : hint ? `${selectId}-hint` : undefined
+        "
         :class="selectClasses"
         @change="handleChange"
         @blur="handleBlur"
@@ -51,11 +55,21 @@
       </div>
     </div>
 
-    <p v-if="error" class="mt-1 text-sm text-danger">
+    <p
+      v-if="error"
+      :id="`${selectId}-error`"
+      class="mt-1 text-sm text-danger"
+      role="alert"
+      aria-live="assertive"
+    >
       {{ error }}
     </p>
 
-    <p v-else-if="hint" class="mt-1 text-sm text-gray-500">
+    <p
+      v-else-if="hint"
+      :id="`${selectId}-hint`"
+      class="mt-1 text-sm text-gray-500"
+    >
       {{ hint }}
     </p>
   </div>
@@ -135,20 +149,20 @@ const normalizedOptions = computed(() => {
 
 const selectClasses = computed(() => {
   const baseClasses =
-    "w-full px-4 py-2 pr-10 border rounded-lg appearance-none transition-all duration-200 focus:outline-none focus:ring-2 cursor-pointer";
+    "w-full px-4 py-2 pr-10 border rounded-lg appearance-none transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-1 cursor-pointer";
 
   // Apply gray color if no value selected
   const colorClass = props.modelValue === "" ? "text-gray-400" : "text-black";
 
   if (props.error) {
-    return `${baseClasses} ${colorClass} border-danger focus:ring-danger focus:border-danger`;
+    return `${baseClasses} ${colorClass} border-danger focus-visible:ring-danger focus-visible:border-danger`;
   }
 
   if (props.disabled) {
     return `${baseClasses} ${colorClass} bg-gray-100 cursor-not-allowed border-gray-300`;
   }
 
-  return `${baseClasses} ${colorClass} border-gray-300 focus:ring-primary focus:border-primary hover:border-gray-400`;
+  return `${baseClasses} ${colorClass} border-gray-300 focus-visible:ring-primary focus-visible:border-primary hover:border-gray-400`;
 });
 
 const handleChange = (event) => {

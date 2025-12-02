@@ -84,7 +84,7 @@ const sizeClasses = computed(() => {
 
 const radioClasses = computed(() => {
   const baseClasses =
-    "border-gray-300 text-primary focus:ring-primary focus:ring-2 focus:ring-offset-0 transition-all duration-200 cursor-pointer";
+    "border-gray-300 text-primary focus-visible:ring-primary focus-visible:ring-2 focus-visible:ring-offset-1 transition-all duration-200 cursor-pointer";
 
   if (props.disabled) {
     return `${baseClasses} ${sizeClasses.value} opacity-50 cursor-not-allowed`;

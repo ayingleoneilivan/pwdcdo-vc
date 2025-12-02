@@ -25,6 +25,10 @@
         :min="min"
         :max="max"
         :step="step"
+        :aria-invalid="!!error"
+        :aria-describedby="
+          error ? `${inputId}-error` : hint ? `${inputId}-hint` : undefined
+        "
         :class="inputClasses"
         @input="handleInput"
         @blur="handleBlur"
@@ -39,11 +43,21 @@
       </div>
     </div>
 
-    <p v-if="error" class="mt-1 text-sm text-danger">
+    <p
+      v-if="error"
+      :id="`${inputId}-error`"
+      class="mt-1 text-sm text-danger"
+      role="alert"
+      aria-live="assertive"
+    >
       {{ error }}
     </p>
 
-    <p v-else-if="hint" class="mt-1 text-sm text-gray-500">
+    <p
+      v-else-if="hint"
+      :id="`${inputId}-hint`"
+      class="mt-1 text-sm text-gray-500"
+    >
       {{ hint }}
     </p>
   </div>
@@ -137,17 +151,17 @@ const isFocused = ref(false);
 
 const inputClasses = computed(() => {
   const baseClasses =
-    "w-full px-4 py-2 border rounded-lg transition-all duration-200 focus:outline-none focus:ring-2";
+    "w-full px-4 py-2 border rounded-lg transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-offset-1";
 
   if (props.error) {
-    return `${baseClasses} border-danger focus:ring-danger focus:border-danger`;
+    return `${baseClasses} border-danger focus-visible:ring-danger focus-visible:border-danger`;
   }
 
   if (props.disabled) {
     return `${baseClasses} bg-gray-100 cursor-not-allowed border-gray-300`;
   }
 
-  return `${baseClasses} border-gray-300 focus:ring-primary focus:border-primary hover:border-gray-400`;
+  return `${baseClasses} border-gray-300 focus-visible:ring-primary focus-visible:border-primary hover:border-gray-400`;
 });
 
 const handleInput = (event) => {

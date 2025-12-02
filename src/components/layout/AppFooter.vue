@@ -26,7 +26,7 @@
               <div class="flex items-center gap-3">
                 <img
                   src="/images/cagayandeoro.png"
-                  alt="CDO Logo"
+                  alt="Cagayan de Oro City official seal"
                   class="h-12 w-auto p-1"
                 />
                 <div>

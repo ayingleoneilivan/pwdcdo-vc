@@ -27,12 +27,21 @@
 
       <!-- Tabs -->
       <div>
-        <div class="flex gap-2 border-b mb-4">
+        <div
+          class="flex gap-2 border-b mb-4"
+          role="tablist"
+          aria-label="Application type"
+        >
           <button
             v-for="tab in tabs"
             :key="tab.id"
             @click="activeTab = tab.id"
-            class="px-4 py-2 font-medium transition-colors border-b-2"
+            role="tab"
+            :aria-selected="activeTab === tab.id"
+            :aria-controls="`tabpanel-${tab.id}`"
+            :id="`tab-${tab.id}`"
+            :tabindex="activeTab === tab.id ? 0 : -1"
+            class="px-4 py-2 font-medium transition-colors border-b-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-4"
             :class="
               activeTab === tab.id
                 ? 'text-primary border-primary'
@@ -44,17 +53,25 @@
         </div>
 
         <!-- Requirements List -->
-        <div>
+        <div
+          role="tabpanel"
+          :id="`tabpanel-${activeTab}`"
+          :aria-labelledby="`tab-${activeTab}`"
+          tabindex="0"
+        >
           <h4 class="font-semibold text-secondary mb-3">
             {{ activeTabInfo.title }}
           </h4>
-          <ul class="space-y-2">
+          <ul class="space-y-2" role="list">
             <li
               v-for="(requirement, index) in activeRequirements"
               :key="index"
               class="flex items-start gap-3 text-gray-700"
             >
-              <i class="ph-fill ph-check text-primary mt-1"></i>
+              <i
+                class="ph-fill ph-check text-primary mt-1"
+                aria-hidden="true"
+              ></i>
               <span>{{ requirement }}</span>
             </li>
           </ul>

@@ -14,6 +14,8 @@
         :value="value"
         :disabled="disabled"
         :required="required"
+        :aria-invalid="!!error"
+        :aria-describedby="error ? `${checkboxId}-error` : undefined"
         :class="checkboxClasses"
         @change="handleChange"
       />
@@ -57,6 +59,10 @@ const props = defineProps({
     type: Boolean,
     default: false,
   },
+  error: {
+    type: String,
+    default: "",
+  },
   size: {
     type: String,
     default: "md",
@@ -89,7 +95,7 @@ const sizeClasses = computed(() => {
 
 const checkboxClasses = computed(() => {
   const baseClasses =
-    "rounded border-gray-300 text-primary focus:ring-primary focus:ring-2 focus:ring-offset-0 transition-all duration-200 cursor-pointer";
+    "rounded border-gray-300 text-primary focus-visible:ring-primary focus-visible:ring-2 focus-visible:ring-offset-1 transition-all duration-200 cursor-pointer";
 
   if (props.disabled) {
     return `${baseClasses} ${sizeClasses.value} opacity-50 cursor-not-allowed`;

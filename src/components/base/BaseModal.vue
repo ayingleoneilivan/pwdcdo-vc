@@ -17,6 +17,7 @@
           role="dialog"
           aria-modal="true"
           :aria-labelledby="titleId"
+          tabindex="-1"
         >
           <div class="modal-content bg-white rounded-lg shadow-xl">
             <!-- Header -->
@@ -78,7 +79,14 @@
 </template>
 
 <script setup>
-import { ref, computed, watch, onMounted, onBeforeUnmount } from "vue";
+import {
+  ref,
+  computed,
+  watch,
+  onMounted,
+  onBeforeUnmount,
+  nextTick,
+} from "vue";
 import BaseButton from "./BaseButton.vue";
 
 const props = defineProps({
@@ -204,13 +212,34 @@ const handleEscape = (event) => {
   }
 };
 
-// Lock body scroll when modal is open
-watch(isOpen, (newValue) => {
+// Previous focus element
+const previousActiveElement = ref(null);
+
+// Lock body scroll when modal is open and manage focus
+watch(isOpen, async (newValue) => {
   if (newValue) {
+    previousActiveElement.value = document.activeElement;
     document.body.style.overflow = "hidden";
     emit("open");
+
+    // Focus the modal container after it renders
+    await nextTick();
+    if (modalRef.value) {
+      const focusableElement = modalRef.value.querySelector(
+        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+      );
+      if (focusableElement) {
+        focusableElement.focus();
+      } else {
+        modalRef.value.focus();
+      }
+    }
   } else {
     document.body.style.overflow = "";
+    // Return focus to the element that opened the modal
+    if (previousActiveElement.value && previousActiveElement.value.focus) {
+      previousActiveElement.value.focus();
+    }
   }
 });
 

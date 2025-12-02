@@ -1,7 +1,11 @@
 <template>
   <AppLayout>
     <!-- Hero Section -->
-    <section class="hero bg-blue-50 py-20 md:py-28">
+    <section
+      id="main-content"
+      class="hero bg-blue-50 py-20 md:py-28"
+      aria-labelledby="hero-heading"
+    >
       <div class="container mx-auto px-4 md:px-8 lg:px-16 xl:px-40">
         <div class="grid md:grid-cols-2 gap-12 items-center">
           <!-- Left Column - Content -->
@@ -9,6 +13,7 @@
             <!-- Title -->
             <div>
               <h1
+                id="hero-heading"
                 class="flex flex-col space-y-3 text-4xl md:text-5xl lg:text-6xl font-black leading-tight"
               >
                 <span class="text-primary animate-fade-in">
@@ -37,7 +42,10 @@
                   @click="navigateToRegister"
                   class="shadow-lg shadow-primary/30 hover:shadow-xl hover:shadow-primary/40 transition-all"
                 >
-                  <i class="ph ph-plus-circle mr-2 text-xl"></i>
+                  <i
+                    class="ph ph-plus-circle mr-2 text-xl"
+                    aria-hidden="true"
+                  ></i>
                   Start New Registration
                 </BaseButton>
 
@@ -47,19 +55,29 @@
                   @click="navigateToContinue"
                   class="hover:bg-gray-50"
                 >
-                  <i class="ph ph-arrow-clockwise mr-2 text-xl"></i>
+                  <i
+                    class="ph ph-arrow-clockwise mr-2 text-xl"
+                    aria-hidden="true"
+                  ></i>
                   Continue Registration
                 </BaseButton>
               </div>
 
               <!-- Quick Links -->
-              <div class="flex flex-wrap gap-6 text-sm">
+              <nav
+                class="flex flex-wrap gap-6 text-sm"
+                aria-label="Quick actions"
+              >
                 <button
                   type="button"
-                  class="text-primary hover:text-primary-dark flex items-center transition-colors duration-200 group"
+                  class="text-primary hover:text-primary-dark flex items-center transition-colors duration-200 group focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-4 rounded"
                   @click="showRequirementsModal = true"
+                  aria-label="View registration requirements"
                 >
-                  <i class="ph ph-list-checks mr-2 text-lg"></i>
+                  <i
+                    class="ph ph-list-checks mr-2 text-lg"
+                    aria-hidden="true"
+                  ></i>
                   <span
                     class="group-hover:underline underline-offset-4 font-medium"
                   >
@@ -69,10 +87,11 @@
 
                 <button
                   type="button"
-                  class="text-primary hover:text-primary-dark flex items-center transition-colors duration-200 group"
+                  class="text-primary hover:text-primary-dark flex items-center transition-colors duration-200 group focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-4 rounded"
                   @click="showIdPreview = true"
+                  aria-label="View PWD ID sample"
                 >
-                  <i class="ph ph-image mr-2 text-lg"></i>
+                  <i class="ph ph-image mr-2 text-lg" aria-hidden="true"></i>
                   <span
                     class="group-hover:underline underline-offset-4 font-medium"
                   >
@@ -82,16 +101,20 @@
 
                 <router-link
                   to="/status"
-                  class="text-primary hover:text-primary-dark flex items-center transition-colors duration-200 group"
+                  class="text-primary hover:text-primary-dark flex items-center transition-colors duration-200 group focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary focus-visible:outline-offset-4 rounded"
+                  aria-label="Check your application status"
                 >
-                  <i class="ph ph-magnifying-glass mr-2 text-lg"></i>
+                  <i
+                    class="ph ph-magnifying-glass mr-2 text-lg"
+                    aria-hidden="true"
+                  ></i>
                   <span
                     class="group-hover:underline underline-offset-4 font-medium"
                   >
                     Check Status
                   </span>
                 </router-link>
-              </div>
+              </nav>
             </div>
           </div>
 
@@ -185,7 +208,7 @@
       <div class="flex justify-center">
         <img
           src="/images/IdSample.png"
-          alt="ID Sample"
+          alt="Sample PWD identification card showing the card layout, photo placement, and required information fields"
           class="max-w-full h-auto"
         />
       </div>

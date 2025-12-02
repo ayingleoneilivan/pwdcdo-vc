@@ -1,12 +1,17 @@
 <template>
   <BaseCard title="Personal Information" title-class="text-secondary">
-    <form @submit.prevent="handleSubmit" class="space-y-6">
+    <form @submit.prevent="handleSubmit" class="space-y-6" novalidate>
       <!-- Application Type -->
-      <div>
-        <p class="text-sm font-medium text-gray-700 mb-3">
-          Application Type <span class="text-danger">*</span>
-        </p>
-        <div class="flex flex-wrap gap-4">
+      <fieldset>
+        <legend class="text-sm font-medium text-gray-700 mb-3">
+          Application Type
+          <span class="text-danger" aria-label="required">*</span>
+        </legend>
+        <div
+          class="flex flex-wrap gap-4"
+          role="group"
+          aria-label="Application type options"
+        >
           <BaseRadio
             v-model="formData.applicationType"
             name="applicationType"
@@ -26,7 +31,7 @@
             label="Lost ID"
           />
         </div>
-      </div>
+      </fieldset>
 
       <!-- Name Fields -->
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -150,11 +155,15 @@
           :error="errors.contactNumber"
         />
 
-        <div>
-          <p class="text-sm font-medium text-gray-700 mb-3">
+        <fieldset>
+          <legend class="text-sm font-medium text-gray-700 mb-3">
             Comelec Registered
-          </p>
-          <div class="flex gap-4 items-center h-10">
+          </legend>
+          <div
+            class="flex gap-4 items-center h-10"
+            role="group"
+            aria-label="Comelec registration status"
+          >
             <BaseRadio
               v-model="formData.comelecRegistered"
               name="comelecRegistered"
@@ -168,13 +177,19 @@
               label="No"
             />
           </div>
-        </div>
+        </fieldset>
       </div>
 
       <!-- Membership -->
-      <div>
-        <h4 class="text-xl font-semibold text-secondary mb-3">Membership</h4>
-        <div class="flex flex-wrap gap-4 mb-3">
+      <fieldset>
+        <legend class="text-xl font-semibold text-secondary mb-3">
+          Membership
+        </legend>
+        <div
+          class="flex flex-wrap gap-4 mb-3"
+          role="group"
+          aria-label="Membership options"
+        >
           <BaseCheckbox v-model="formData.membership" value="SSS" label="SSS" />
           <BaseCheckbox
             v-model="formData.membership"
@@ -191,14 +206,20 @@
           v-model="formData.membershipDescription"
           placeholder="ID Number or Additional Details"
           name="membershipDescription"
+          aria-label="Membership ID number or details"
         />
-      </div>
+      </fieldset>
 
       <!-- Guardian & Organization -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
         <!-- Guardian Info -->
-        <div>
-          <h4 class="text-xl font-semibold text-secondary mb-4">Guardian</h4>
+        <section aria-labelledby="guardian-heading">
+          <h4
+            id="guardian-heading"
+            class="text-xl font-semibold text-secondary mb-4"
+          >
+            Guardian
+          </h4>
           <div class="space-y-3">
             <BaseInput
               v-model="formData.guardianName"
@@ -222,11 +243,14 @@
               name="guardianAddress"
             />
           </div>
-        </div>
+        </section>
 
         <!-- Organization Info -->
-        <div>
-          <h4 class="text-xl font-semibold text-secondary mb-4">
+        <section aria-labelledby="organization-heading">
+          <h4
+            id="organization-heading"
+            class="text-xl font-semibold text-secondary mb-4"
+          >
             Organization Affiliated
           </h4>
           <div class="space-y-3">
@@ -247,12 +271,20 @@
               type="tel"
             />
           </div>
-        </div>
+        </section>
       </div>
 
       <!-- Consent Agreement -->
-      <div class="border-t border-b border-gray-300 py-6">
-        <p class="text-sm text-gray-700 leading-relaxed">
+      <section
+        class="border-t border-b border-gray-300 py-6"
+        aria-labelledby="consent-heading"
+      >
+        <h4 id="consent-heading" class="sr-only">Data Privacy Consent</h4>
+        <p
+          class="text-sm text-gray-700 leading-relaxed"
+          role="region"
+          aria-label="Privacy notice"
+        >
           By submitting the data required in this
           <strong>PWD ID Online Application</strong>, You
           <strong>CONSENT</strong> to the collection, generation, use,
@@ -267,7 +299,7 @@
           before submitting. You also authorized the Office to disclose your
           information to accredited or non-accredited parties.
         </p>
-      </div>
+      </section>
 
       <!-- Agreement Checkbox & Submit -->
       <div class="flex flex-row items-center justify-between gap-4 pt-4">
