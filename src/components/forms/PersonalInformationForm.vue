@@ -281,7 +281,7 @@
       >
         <h4 id="consent-heading" class="sr-only">Data Privacy Consent</h4>
         <p
-          class="text-sm text-gray-700 leading-relaxed"
+          class="text-sm text-gray-700 leading-relaxed text-justify"
           role="region"
           aria-label="Privacy notice"
         >
